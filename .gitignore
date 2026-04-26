@@ -1,0 +1,39 @@
+gitignore
+# IDE - Android Studio & IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Local configuration
+local.properties
+
+# Signing files
+*.jks
+*.keystore
+*.p12
+
+# Play Store / App Bundle
+*.ap_
+*.apk
+*.aab
+
+# Unit test reports
+**/build/reports/
+**/build/test-results/
+
+# Log files
+*.log
+
+# OS specific
+.DS_Store
+Thumbs.db
