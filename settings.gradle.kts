@@ -21,4 +21,8 @@ dependencyResolutionManagement {
 
 rootProject.name = "Tetris Block Blast 2"
 include(":app")
- 
+include(":data")
+include(":domain")
+include(":presentation")
+include(":ui")
+include(":logger")
