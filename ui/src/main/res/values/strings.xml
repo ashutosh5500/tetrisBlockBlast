@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Tetris Block Blast 2</string>
+    <string name="score_label">SCORE</string>
+    <string name="level_label">LEVEL</string>
+    <string name="lines_label">LINES</string>
+    <string name="best_label">BEST</string>
+    <string name="hold_label">HOLD</string>
+    <string name="next_label">NEXT</string>
+    <string name="paused_title">PAUSED</string>
+    <string name="resume_button">RESUME</string>
+    <string name="restart_button">RESTART</string>
+    <string name="menu_button">MENU</string>
+    <string name="game_over_title">GAME OVER</string>
+</resources>

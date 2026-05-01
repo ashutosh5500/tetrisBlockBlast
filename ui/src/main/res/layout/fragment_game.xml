@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <!-- ══════════════ HUD — top strip ══════════════ -->
+    <LinearLayout
+        android:id="@+id/hud_top"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_pause"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            app:icon="@drawable/ic_pause"
+            app:iconSize="20dp"
+            android:contentDescription="Pause" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:text="@string/score_label"
+                    android:textSize="9sp"
+                    android:textColor="@color/text_dim"
+                    android:fontFamily="monospace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/tv_score"
+                    android:text="0"
+                    android:textSize="18sp"
+                    android:textColor="@color/text_bright"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:text="@string/level_label"
+                    android:textSize="9sp"
+                    android:textColor="@color/text_dim"
+                    android:fontFamily="monospace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/tv_level"
+                    android:text="1"
+                    android:textSize="18sp"
+                    android:textColor="@color/accent_cyan"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:paddingHorizontal="12dp">
+                <TextView
+                    android:text="@string/lines_label"
+                    android:textSize="9sp"
+                    android:textColor="@color/text_dim"
+                    android:fontFamily="monospace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+                <TextView
+                    android:id="@+id/tv_lines"
+                    android:text="0"
+                    android:textSize="18sp"
+                    android:textColor="@color/accent_purple"
+                    android:fontFamily="monospace"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingEnd="8dp">
+            <TextView
+                android:text="@string/best_label"
+                android:textSize="9sp"
+                android:textColor="@color/text_dim"
+                android:fontFamily="monospace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <TextView
+                android:id="@+id/tv_high_score"
+                android:text="0"
+                android:textSize="12sp"
+                android:textColor="@color/accent_yellow"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ══════════════ Left side panel (HOLD) ══════════════ -->
+
+    <LinearLayout
+        android:id="@+id/panel_hold"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="4dp"
+        app:layout_constraintTop_toBottomOf="@id/hud_top"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/board_view"
+        app:layout_constraintWidth_percent="0.18">
+
+        <TextView
+            android:text="@string/hold_label"
+            android:textSize="9sp"
+            android:textColor="@color/text_dim"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="4dp"/>
+
+        <!-- Updated package name to match project structure -->
+<!--        <com.ashu.tetrisblockblast2.ui.NextPieceView-->
+<!--            android:id="@+id/hold_piece_view"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="0dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:minHeight="60dp"-->
+<!--            android:maxHeight="80dp"/>-->
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_hold"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="H"
+            android:textSize="10sp"
+            android:paddingVertical="4dp"
+            android:layout_marginTop="4dp"/>
+
+    </LinearLayout>
+
+    <!-- ══════════════ Board ══════════════ -->
+
+    <!-- Updated package name to match project structure -->
+    <com.ashu.tetrisblockblast2.ui.view.BoardView
+        android:id="@+id/board_view"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/hud_top"
+        app:layout_constraintBottom_toTopOf="@id/game_controls"
+        app:layout_constraintStart_toEndOf="@id/panel_hold"
+        app:layout_constraintEnd_toStartOf="@id/panel_next"
+        app:layout_constraintDimensionRatio="1:2"/>
+
+    <!-- Touch capture overlay on top of board -->
+    <View
+        android:id="@+id/touch_overlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="@id/board_view"
+        app:layout_constraintBottom_toBottomOf="@id/board_view"
+        app:layout_constraintStart_toStartOf="@id/board_view"
+        app:layout_constraintEnd_toEndOf="@id/board_view"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- ══════════════ Right side panel (NEXT) ══════════════ -->
+
+    <LinearLayout
+        android:id="@+id/panel_next"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="4dp"
+        app:layout_constraintTop_toBottomOf="@id/hud_top"
+        app:layout_constraintStart_toEndOf="@id/board_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintWidth_percent="0.18">
+
+        <TextView
+            android:text="@string/next_label"
+            android:textSize="9sp"
+            android:textColor="@color/text_dim"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="4dp"/>
+
+        <!-- Updated package name to match project structure -->
+<!--        <com.ashu.tetrisblockblast2.ui.NextPieceView-->
+<!--            android:id="@+id/next_piece_view"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="0dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:minHeight="60dp"-->
+<!--            android:maxHeight="80dp"/>-->
+
+    </LinearLayout>
+
+    <!-- ══════════════ On-screen controls ══════════════ -->
+
+    <LinearLayout
+        android:id="@+id/game_controls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Row 1: rotate CCW | hard drop | rotate CW -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_rotate_ccw"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_rotate_ccw"
+                app:iconSize="24dp"
+                android:contentDescription="Rotate CCW"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_hard_drop"
+                style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_hard_drop"
+                app:iconSize="24dp"
+                android:contentDescription="Hard Drop"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_rotate_cw"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_rotate_cw"
+                app:iconSize="24dp"
+                android:contentDescription="Rotate CW"/>
+
+        </LinearLayout>
+
+        <!-- Row 2: left | soft drop | right -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_left"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="60dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_arrow_left"
+                app:iconSize="28dp"
+                android:contentDescription="Move Left"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_soft_drop"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_arrow_down"
+                app:iconSize="24dp"
+                android:contentDescription="Soft Drop"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_right"
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="60dp"
+                android:layout_height="52dp"
+                android:layout_margin="4dp"
+                app:icon="@drawable/ic_arrow_right"
+                app:iconSize="28dp"
+                android:contentDescription="Move Right"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ══════════════ Pause overlay ══════════════ -->
+
+    <FrameLayout
+        android:id="@+id/pause_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_dark"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="220dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp"
+            android:background="@drawable/bg_overlay_card">
+
+            <TextView
+                android:text="@string/paused_title"
+                android:textSize="28sp"
+                android:textColor="@color/text_bright"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="24dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_resume"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/resume_button"
+                android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_restart"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restart_button"
+                android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_menu"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/menu_button"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- ══════════════ Game Over overlay ══════════════ -->
+
+    <FrameLayout
+        android:id="@+id/game_over_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_dark"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="240dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="28dp"
+            android:background="@drawable/bg_overlay_card">
+
+            <TextView
+                android:text="@string/game_over_title"
+                android:textSize="26sp"
+                android:textColor="@color/accent_red"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="16dp"/>
+
+            <TextView
+                android:text="@string/score_label"
+                android:textSize="10sp"
+                android:textColor="@color/text_dim"
+                android:fontFamily="monospace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/tv_final_score"
+                android:text="0"
+                android:textSize="36sp"
+                android:textColor="@color/text_bright"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="@string/best_label"
+                android:textSize="10sp"
+                android:textColor="@color/text_dim"
+                android:fontFamily="monospace"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_final_best"
+                android:text="0"
+                android:textSize="18sp"
+                android:textColor="@color/accent_yellow"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingBottom="24dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_game_over_restart"
+                style="@style/Widget.Material3.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/restart_button"
+                android:layout_marginBottom="8dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_game_over_menu"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/menu_button"/>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
