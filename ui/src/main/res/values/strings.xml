@@ -11,4 +11,5 @@
     <string name="restart_button">RESTART</string>
     <string name="menu_button">MENU</string>
     <string name="game_over_title">GAME OVER</string>
+    <string name="start_game">START GAME</string>
 </resources>

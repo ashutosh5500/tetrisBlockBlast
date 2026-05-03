@@ -25,6 +25,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             app:icon="@drawable/ic_pause"
+            android:gravity="center"
             app:iconSize="20dp"
             android:contentDescription="Pause" />
 
@@ -159,14 +160,14 @@
             android:layout_height="wrap_content"
             android:paddingBottom="4dp"/>
 
-        <!-- Updated package name to match project structure -->
-<!--        <com.ashu.tetrisblockblast2.ui.NextPieceView-->
-<!--            android:id="@+id/hold_piece_view"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="0dp"-->
-<!--            android:layout_weight="1"-->
-<!--            android:minHeight="60dp"-->
-<!--            android:maxHeight="80dp"/>-->
+<!--         Updated package name to match project structure -->
+        <com.ashu.tetrisblockblast2.ui.view.NextPieceView
+            android:id="@+id/hold_piece_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="60dp"
+            android:maxHeight="80dp"/>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_hold"
@@ -230,13 +231,13 @@
             android:paddingBottom="4dp"/>
 
         <!-- Updated package name to match project structure -->
-<!--        <com.ashu.tetrisblockblast2.ui.NextPieceView-->
-<!--            android:id="@+id/next_piece_view"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="0dp"-->
-<!--            android:layout_weight="1"-->
-<!--            android:minHeight="60dp"-->
-<!--            android:maxHeight="80dp"/>-->
+        <com.ashu.tetrisblockblast2.ui.view.NextPieceView
+            android:id="@+id/next_piece_view"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="60dp"
+            android:maxHeight="80dp"/>
 
     </LinearLayout>
 

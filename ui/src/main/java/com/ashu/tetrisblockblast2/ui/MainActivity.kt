@@ -3,6 +3,7 @@ package com.ashu.tetrisblockblast2.ui
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.ashu.tetrisblockblast2.ui.databinding.ActivityMainBinding
+import com.ashu.tetrisblockblast2.ui.fragments.MenuFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 /**
@@ -19,8 +20,16 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
+            supportFragmentManager.beginTransaction().setCustomAnimations(
+                    android.R.anim.fade_in,
+                    android.R.anim.fade_out,
+                    android.R.anim.fade_in,
+                    android.R.anim.fade_out
+                )
                 .replace(R.id.fragment_container, MenuFragment())
+                .apply {
+                    if (isAddToBackStackAllowed) addToBackStack(null)
+                }
                 .commit()
         }
     }

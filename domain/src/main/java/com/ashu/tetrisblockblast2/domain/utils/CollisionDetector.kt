@@ -33,17 +33,24 @@ object CollisionDetector {
     fun isValid(piece: Tetromino, board: Board): Boolean {
         // 1. Loop through every cell in the piece
         for (cell in piece.cells) {
+            // 1. Boundary Checks
+            if (cell.col < 0 || cell.col >= board.cols || cell.row >= board.rows) {
+                return false
+            }
+            if (cell.row >= 0 && board.grid[cell.row][cell.col] != 0) {
+                return false
+            }
 
             // 2. Check the "Invalid" conditions (the opposite of what we want)
-            val isTooFarLeft = cell.col < 0
-            val isTooFarRight = cell.col >= board.cols
-            val isBelowFloor = cell.row >= board.rows
-            val isOverlapping = cell.row >= 0 && board.grid[cell.row][cell.col] != 0
-
-            // 3. If ANY of these are true, the whole piece is invalid
-            if (isTooFarLeft || isTooFarRight || isBelowFloor || isOverlapping) {
-                return false // Stop immediately and return false
-            }
+//            val isTooFarLeft = cell.col < 0
+//            val isTooFarRight = cell.col >= board.cols
+//            val isBelowFloor = cell.row >= board.rows
+//            val isOverlapping = cell.row >= 0 && board.grid[cell.row][cell.col] != 0
+//
+//            // 3. If ANY of these are true, the whole piece is invalid
+//            if (isTooFarLeft || isTooFarRight || isBelowFloor || isOverlapping) {
+//                return false // Stop immediately and return false
+//            }
         }
 
         // 4. If we finish the loop without returning false, every cell passed!
